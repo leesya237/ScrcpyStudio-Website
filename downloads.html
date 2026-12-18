@@ -20,15 +20,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#7f8ba1;font-size:1
 @media(max-width:650px){header{height:66px}.navlinks{gap:13px;font-size:11px}.wrap{width:calc(100% - 30px)}main{padding:56px 0 70px}.release-top,.release-body{padding:21px}.versionline{align-items:flex-start;flex-direction:column}.download{width:100%}.meta{grid-template-columns:1fr 1fr}.asset{align-items:flex-start}.asset a{white-space:normal;text-align:right}}
 </style></head>
 <body>
-<header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span>ScrcpyStudio</a><div class="navlinks"><a href="index.html">Home</a><a class="current" href="downloads.html">Downloads</a><a href="https://github.com/leesya237/ScrcpyStudio">GitHub ↗</a></div></nav></header>
-<main class="wrap"><div class="intro"><div class="eyebrow">Official release channel</div><h1>Get the <span class="gradient">latest build.</span></h1><p>One download, one verified release source. This page checks GitHub Releases for the newest published Windows build and updates automatically.</p></div>
+<header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span>ScrcpyStudio</a><div class="navlinks"><a href="index.html">Home</a><a class="current" href="downloads.html">Downloads</a></div></nav></header>
+<main class="wrap"><div class="intro"><div class="eyebrow">Official release channel</div><h1>Get the <span class="gradient">latest build.</span></h1><p>One download, one verified release source. This page checks the latest published Windows build and updates automatically.</p></div>
 <section class="release" aria-live="polite"><div class="release-top"><div><div class="release-title">ScrcpyStudio for Windows</div><div class="release-sub">64-bit · Windows 10 22H2 and Windows 11</div></div><span class="status" id="status"><i class="dot"></i> Checking release…</span></div>
-<div id="release-content" class="loading">Checking the latest published release on GitHub…</div></section>
-<div class="below"><a href="https://github.com/leesya237/ScrcpyStudio/releases">All releases ↗</a><a href="https://github.com/leesya237/ScrcpyStudio">Source repository ↗</a><a href="https://github.com/leesya237/ScrcpyStudio/issues">Report a problem ↗</a></div>
+<div id="release-content" class="loading">Checking the latest published release…</div></section>
+
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> ScrcpyStudio · Built with Rust and egui.</span><span>Downloads are served directly by GitHub Releases.</span></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> ScrcpyStudio · Built with Rust and egui.</span><span>Official ScrcpyStudio Windows x64 downloads.</span></div></footer>
 <script>
-const API='https://api.github.com/repos/leesya237/ScrcpyStudio/releases/latest';
+const API='https://api.github.com/repos/leesya237/ScrcpyStudio-Website/releases/latest';
 const content=document.getElementById('release-content'),statusEl=document.getElementById('status');
 document.getElementById('year').textContent=new Date().getFullYear();
 function size(bytes){if(!Number.isFinite(bytes))return '—';const units=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return n.toFixed(i?2:0)+' '+units[i];}
@@ -37,7 +37,7 @@ function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&
 async function loadRelease(){
  try{
   const response=await fetch(API,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(!response.ok)throw new Error(response.status===404?'No published release was found yet.':'GitHub Releases could not be reached (HTTP '+response.status+').');
+  if(!response.ok)throw new Error(response.status===404?'No published release was found yet.':'The release service could not be reached (HTTP '+response.status+').');
   const release=await response.json();
   const asset=(release.assets||[]).find(a=>a.name==='ScrcpyStudio-win-x64.zip');
   if(!asset)throw new Error('The latest release is published, but its Windows ZIP asset is not attached yet. Please check the release page.');
@@ -55,7 +55,7 @@ async function loadRelease(){
    <div class="asset"><div class="asset-left"><div class="fileicon">ZIP</div><div><div class="asset-name">${safeText(asset.name)}</div><div class="asset-info">Windows x64 package · ${size(asset.size)}</div></div></div><a href="${safeText(asset.browser_download_url)}">Direct file ↗</a></div>
    ${digest?'<div class="checksum"><div class="checksum-head"><b>SHA-256 checksum</b><button class="copy" id="copyhash" type="button">Copy checksum</button></div><div class="hash" id="hash">'+safeText(digest)+'</div></div>':''}
    <div class="notes"><h2>Release notes</h2><p>${safeText(release.body||'No release notes were provided.')}</p></div>
-   <div class="below"><a href="${safeText(release.html_url)}">View this release on GitHub ↗</a></div>`;
+   <div class="below"><a href="${safeText(release.html_url)}">View release details</a></div>`;
   const copy=document.getElementById('copyhash');
   if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(digest);copy.textContent='Copied!';}catch{copy.textContent='Select hash to copy';}});
  }catch(error){
