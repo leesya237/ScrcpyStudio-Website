@@ -23,46 +23,22 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#7f8ba1;font-size:1
 <header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span>ScrcpyStudio</a><div class="navlinks"><a href="index.html">Home</a><a class="current" href="downloads.html">Downloads</a></div></nav></header>
 <main class="wrap"><div class="intro"><div class="eyebrow">Official release channel</div><h1>Get the <span class="gradient">latest build.</span></h1><p>One download, one verified release source. This page checks the latest published Windows build and updates automatically.</p></div>
 <section class="release" aria-live="polite"><div class="release-top"><div><div class="release-title">ScrcpyStudio for Windows</div><div class="release-sub">64-bit · Windows 10 22H2 and Windows 11</div></div><span class="status" id="status"><i class="dot"></i> Checking release…</span></div>
-<div id="release-content" class="loading">Checking the latest published release…</div></section>
+<div id="release-content" class="release-body">
+<div class="versionline"><div><div class="version">v3.0.44</div><div class="version-label">Latest release · Published December 18, 2026</div></div><a class="download" href="https://github.com/leesya237/ScrcpyStudio/releases/download/v3.0.44/ScrcpyStudio-win-x64.zip">↓ &nbsp; Download for Windows <span>·</span> 2.12 MB</a></div>
+<div class="meta">
+ <div class="meta-card"><small>Build version</small><strong>v3.0.44</strong></div>
+ <div class="meta-card"><small>Release date</small><strong>Dec 18, 2026</strong></div>
+ <div class="meta-card"><small>Package</small><strong>Windows x64</strong></div>
+</div>
+<div class="asset"><div class="asset-left"><div class="fileicon">ZIP</div><div><div class="asset-name">ScrcpyStudio-win-x64.zip</div><div class="asset-info">Windows x64 package · 2,224,691 bytes</div></div></div><a href="https://github.com/leesya237/ScrcpyStudio/releases/download/v3.0.44/ScrcpyStudio-win-x64.zip">Direct download ↓</a></div>
+<div class="checksum"><div class="checksum-head"><b>SHA-256 checksum</b><button class="copy" id="copyhash" type="button">Copy checksum</button></div><div class="hash" id="hash">e8ad53e18c262301ec9437e7ba756a1c64e696c7e23e45564b68555f93b8e1a8</div></div>
+<div class="notes"><h2>Release notes</h2><p>ScrcpyStudio Windows x64 release. Includes the Rust + egui desktop interface, USB and wireless ADB connection support, mirroring controls, and first-run installation of the verified official scrcpy 5.1 runtime.</p></div>
+</div></section>
 
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> ScrcpyStudio · Built with Rust and egui.</span><span>Official ScrcpyStudio Windows x64 downloads.</span></div></footer>
 <script>
-const API='https://api.github.com/repos/leesya237/ScrcpyStudio-Website/releases/latest';
-const content=document.getElementById('release-content'),statusEl=document.getElementById('status');
 document.getElementById('year').textContent=new Date().getFullYear();
-function size(bytes){if(!Number.isFinite(bytes))return '—';const units=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return n.toFixed(i?2:0)+' '+units[i];}
-function date(value){if(!value)return '—';return new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric'}).format(new Date(value));}
-function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadRelease(){
- try{
-  const response=await fetch(API,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(!response.ok)throw new Error(response.status===404?'No published release was found yet.':'The release service could not be reached (HTTP '+response.status+').');
-  const release=await response.json();
-  const asset=(release.assets||[]).find(a=>a.name==='ScrcpyStudio-win-x64.zip');
-  if(!asset)throw new Error('The latest release is published, but its Windows ZIP asset is not attached yet. Please check the release page.');
-  const version=release.tag_name||release.name||'Latest';
-  const digest=asset.digest&&asset.digest.startsWith('sha256:')?asset.digest.slice(7):'';
-  statusEl.innerHTML='<i class="dot"></i> Published · Ready to download';
-  content.className='release-body';
-  content.innerHTML=`
-   <div class="versionline"><div><div class="version">${safeText(version)}</div><div class="version-label">Latest stable release · Published ${date(release.published_at)}</div></div><a class="download" href="${safeText(asset.browser_download_url)}">↓ &nbsp; Download for Windows <span>·</span> ${size(asset.size)}</a></div>
-   <div class="meta">
-    <div class="meta-card"><small>Build version</small><strong>${safeText(version)}</strong></div>
-    <div class="meta-card"><small>Release date</small><strong>${date(release.published_at)}</strong></div>
-    <div class="meta-card"><small>Downloads</small><strong>${Number(asset.download_count||0).toLocaleString()}</strong></div>
-   </div>
-   <div class="asset"><div class="asset-left"><div class="fileicon">ZIP</div><div><div class="asset-name">${safeText(asset.name)}</div><div class="asset-info">Windows x64 package · ${size(asset.size)}</div></div></div><a href="${safeText(asset.browser_download_url)}">Direct file ↗</a></div>
-   ${digest?'<div class="checksum"><div class="checksum-head"><b>SHA-256 checksum</b><button class="copy" id="copyhash" type="button">Copy checksum</button></div><div class="hash" id="hash">'+safeText(digest)+'</div></div>':''}
-   <div class="notes"><h2>Release notes</h2><p>${safeText(release.body||'No release notes were provided.')}</p></div>
-`;
-  const copy=document.getElementById('copyhash');
-  if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(digest);copy.textContent='Copied!';}catch{copy.textContent='Select hash to copy';}});
- }catch(error){
-  statusEl.innerHTML='<span style="color:#f3c47b">● Release check unavailable</span>';
-  content.className='release-body';
-  content.innerHTML='<div class="empty">'+safeText(error.message)+'</div>';
- }
-}
-loadRelease();
+const copy=document.getElementById('copyhash');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('hash').textContent.trim());copy.textContent='Copied!';}catch{copy.textContent='Select hash to copy';}});
 </script></body></html>
