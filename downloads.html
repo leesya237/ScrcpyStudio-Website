@@ -55,13 +55,13 @@ async function loadRelease(){
    <div class="asset"><div class="asset-left"><div class="fileicon">ZIP</div><div><div class="asset-name">${safeText(asset.name)}</div><div class="asset-info">Windows x64 package · ${size(asset.size)}</div></div></div><a href="${safeText(asset.browser_download_url)}">Direct file ↗</a></div>
    ${digest?'<div class="checksum"><div class="checksum-head"><b>SHA-256 checksum</b><button class="copy" id="copyhash" type="button">Copy checksum</button></div><div class="hash" id="hash">'+safeText(digest)+'</div></div>':''}
    <div class="notes"><h2>Release notes</h2><p>${safeText(release.body||'No release notes were provided.')}</p></div>
-   <div class="below"><a href="${safeText(release.html_url)}">View release details</a></div>`;
+`;
   const copy=document.getElementById('copyhash');
   if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(digest);copy.textContent='Copied!';}catch{copy.textContent='Select hash to copy';}});
  }catch(error){
   statusEl.innerHTML='<span style="color:#f3c47b">● Release check unavailable</span>';
   content.className='release-body';
-  content.innerHTML='<div class="empty">'+safeText(error.message)+' <a style="color:#d5dfff;text-decoration:underline" href="https://github.com/leesya237/ScrcpyStudio/releases">Open GitHub Releases</a>.</div>';
+  content.innerHTML='<div class="empty">'+safeText(error.message)+'</div>';
  }
 }
 loadRelease();
