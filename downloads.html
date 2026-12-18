@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><meta name="description" content="Download the latest ScrcpyStudio Windows x64 release. Live version, build status, file size and SHA-256 checksum.">
+<title>Downloads — ScrcpyStudio</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111827;--line:#ffffff16;--text:#f4f6ff;--muted:#9ba8bd;--blue:#a9bdff;--mint:#83e4c2;--max:1120px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 40% at 75% 0%,#6456bd26,transparent 70%),radial-gradient(ellipse 40% 35% at 5% 20%,#416cb522,transparent 70%)}
+header{height:76px;border-bottom:1px solid #ffffff12;background:#090b12d9;backdrop-filter:blur(18px)}nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:800;letter-spacing:-.04em}.logo{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#a8bdff,#8a75ed);color:#111426;font-weight:950}.navlinks{display:flex;gap:26px;color:#aab4c7;font-size:13px}.navlinks a:hover{color:white}.navlinks .current{color:#d9e1ff}
+main{padding:76px 0 100px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#a9baff}.intro{text-align:center;max-width:720px;margin:0 auto 42px}.intro h1{font-size:clamp(42px,6vw,66px);line-height:1.04;letter-spacing:-.075em;margin:14px 0}.gradient{background:linear-gradient(100deg,#c5d5ff,#a99cff 55%,#83e4d0);background-clip:text;-webkit-background-clip:text;color:transparent}.intro p{color:var(--muted);font-size:16px;margin:0 auto;max-width:590px}
+.release{max-width:850px;margin:auto;border:1px solid #a9baff35;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#151e30f5,#0e1421f5);box-shadow:0 28px 90px #0007}.release-top{padding:25px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.release-title{font-size:19px;font-weight:800;letter-spacing:-.04em}.release-sub{font-size:12px;color:var(--muted);margin-top:3px}.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #83e4c23b;background:#83e4c20d;color:var(--mint);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:750}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px #83e4c2}
+.release-body{padding:30px}.versionline{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}.version{font-size:clamp(36px,6vw,54px);font-weight:850;letter-spacing:-.07em;line-height:1}.version-label{font-size:11px;color:var(--muted);margin-top:9px}.download{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#b6c8ff,#a48efa);color:#111426;padding:15px 23px;border-radius:13px;font-size:14px;font-weight:850;box-shadow:0 8px 30px #8f8aff2b;transition:transform .2s,filter .2s}.download:hover{transform:translateY(-2px);filter:brightness(1.08)}.download.disabled{opacity:.5;pointer-events:none}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.meta-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}.meta-card small{display:block;color:#8795ad;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.meta-card strong{display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.asset{margin-top:18px;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:14px}.asset-left{display:flex;align-items:center;gap:12px;min-width:0}.fileicon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:11px;background:#a9baff18;color:#c4d1ff;font-size:17px}.asset-name{font-size:13px;font-weight:750;overflow-wrap:anywhere}.asset-info{font-size:11px;color:var(--muted)}.asset a{font-size:12px;color:#c4d1ff;font-weight:750;white-space:nowrap}
+.checksum{margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#090e18}.checksum-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.checksum-head b{font-size:11px}.copy{border:1px solid #ffffff22;background:#ffffff08;color:#dce4fa;border-radius:8px;padding:6px 9px;font-size:10px;cursor:pointer}.hash{font:11px/1.7 ui-monospace,Consolas,monospace;color:#9eacc5;overflow-wrap:anywhere}
+.notes{margin-top:25px}.notes h2{font-size:14px;margin:0 0 8px}.notes p{font-size:12px;color:var(--muted);white-space:pre-wrap;max-height:190px;overflow:auto;margin:0}.below{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:27px;color:#8d9ab0;font-size:12px}.below a:hover{color:white}
+.loading{padding:35px;text-align:center;color:var(--muted);font-size:13px}.error{color:#ffb4b4}.empty{padding:16px;border:1px solid #f3bd6540;background:#f3bd650b;border-radius:12px;color:#f3d6a0;font-size:12px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#7f8ba1;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:650px){header{height:66px}.navlinks{gap:13px;font-size:11px}.wrap{width:calc(100% - 30px)}main{padding:56px 0 70px}.release-top,.release-body{padding:21px}.versionline{align-items:flex-start;flex-direction:column}.download{width:100%}.meta{grid-template-columns:1fr 1fr}.asset{align-items:flex-start}.asset a{white-space:normal;text-align:right}}
+</style></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html"><span class="logo">S</span>ScrcpyStudio</a><div class="navlinks"><a href="index.html">Home</a><a class="current" href="downloads.html">Downloads</a><a href="https://github.com/leesya237/ScrcpyStudio">GitHub ↗</a></div></nav></header>
+<main class="wrap"><div class="intro"><div class="eyebrow">Official release channel</div><h1>Get the <span class="gradient">latest build.</span></h1><p>One download, one verified release source. This page checks GitHub Releases for the newest published Windows build and updates automatically.</p></div>
+<section class="release" aria-live="polite"><div class="release-top"><div><div class="release-title">ScrcpyStudio for Windows</div><div class="release-sub">64-bit · Windows 10 22H2 and Windows 11</div></div><span class="status" id="status"><i class="dot"></i> Checking release…</span></div>
+<div id="release-content" class="loading">Checking the latest published release on GitHub…</div></section>
+<div class="below"><a href="https://github.com/leesya237/ScrcpyStudio/releases">All releases ↗</a><a href="https://github.com/leesya237/ScrcpyStudio">Source repository ↗</a><a href="https://github.com/leesya237/ScrcpyStudio/issues">Report a problem ↗</a></div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> ScrcpyStudio · Built with Rust and egui.</span><span>Downloads are served directly by GitHub Releases.</span></div></footer>
+<script>
+const API='https://api.github.com/repos/leesya237/ScrcpyStudio/releases/latest';
+const content=document.getElementById('release-content'),statusEl=document.getElementById('status');
+document.getElementById('year').textContent=new Date().getFullYear();
+function size(bytes){if(!Number.isFinite(bytes))return '—';const units=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return n.toFixed(i?2:0)+' '+units[i];}
+function date(value){if(!value)return '—';return new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'numeric'}).format(new Date(value));}
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadRelease(){
+ try{
+  const response=await fetch(API,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!response.ok)throw new Error(response.status===404?'No published release was found yet.':'GitHub Releases could not be reached (HTTP '+response.status+').');
+  const release=await response.json();
+  const asset=(release.assets||[]).find(a=>a.name==='ScrcpyStudio-win-x64.zip');
+  if(!asset)throw new Error('The latest release is published, but its Windows ZIP asset is not attached yet. Please check the release page.');
+  const version=release.tag_name||release.name||'Latest';
+  const digest=asset.digest&&asset.digest.startsWith('sha256:')?asset.digest.slice(7):'';
+  statusEl.innerHTML='<i class="dot"></i> Published · Ready to download';
+  content.className='release-body';
+  content.innerHTML=`
+   <div class="versionline"><div><div class="version">${safeText(version)}</div><div class="version-label">Latest stable release · Published ${date(release.published_at)}</div></div><a class="download" href="${safeText(asset.browser_download_url)}">↓ &nbsp; Download for Windows <span>·</span> ${size(asset.size)}</a></div>
+   <div class="meta">
+    <div class="meta-card"><small>Build version</small><strong>${safeText(version)}</strong></div>
+    <div class="meta-card"><small>Release date</small><strong>${date(release.published_at)}</strong></div>
+    <div class="meta-card"><small>Downloads</small><strong>${Number(asset.download_count||0).toLocaleString()}</strong></div>
+   </div>
+   <div class="asset"><div class="asset-left"><div class="fileicon">ZIP</div><div><div class="asset-name">${safeText(asset.name)}</div><div class="asset-info">Windows x64 package · ${size(asset.size)}</div></div></div><a href="${safeText(asset.browser_download_url)}">Direct file ↗</a></div>
+   ${digest?'<div class="checksum"><div class="checksum-head"><b>SHA-256 checksum</b><button class="copy" id="copyhash" type="button">Copy checksum</button></div><div class="hash" id="hash">'+safeText(digest)+'</div></div>':''}
+   <div class="notes"><h2>Release notes</h2><p>${safeText(release.body||'No release notes were provided.')}</p></div>
+   <div class="below"><a href="${safeText(release.html_url)}">View this release on GitHub ↗</a></div>`;
+  const copy=document.getElementById('copyhash');
+  if(copy)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(digest);copy.textContent='Copied!';}catch{copy.textContent='Select hash to copy';}});
+ }catch(error){
+  statusEl.innerHTML='<span style="color:#f3c47b">● Release check unavailable</span>';
+  content.className='release-body';
+  content.innerHTML='<div class="empty">'+safeText(error.message)+' <a style="color:#d5dfff;text-decoration:underline" href="https://github.com/leesya237/ScrcpyStudio/releases">Open GitHub Releases</a>.</div>';
+ }
+}
+loadRelease();
+</script></body></html>
